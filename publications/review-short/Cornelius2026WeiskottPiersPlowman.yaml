@@ -1,0 +1,26 @@
+references:
+- id: CorneliusPiersPlowmanNew2026
+  accessed:
+    - year: 2026
+      month: 12
+      day: 9
+  author:
+    - family: Cornelius
+      given: Ian
+  citation-key: CorneliusPiersPlowmanNew2026
+  container-title: Studies in the Age of Chaucer
+  ISSN: 1949-0755
+  issue: '1'
+  issued:
+    - year: 2026
+  page: 326–331
+  publisher: The New Chaucer Society
+  reviewed-author:
+    - family: Weiskott
+      given: Eric
+  source: Project MUSE
+  title: 'Piers Plowman: A New Annotated Edition of the A-Text'
+  title-short: Piers Plowman
+  type: article-journal
+  URL: https://muse.jhu.edu/pub/102/article/1009297
+  volume: '48'
