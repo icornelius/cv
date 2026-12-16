@@ -8,24 +8,24 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
 
       - name: Checkout
-        uses: actions/checkout@v3
-
-      - name: Working directory check
-        run: |
-          pwd
-          ls
+        uses: actions/checkout@v6
 
       - name: Install Pandoc
         uses: r-lib/actions/setup-pandoc@v2
+        with:
+          # Pinned to the version the build is tested against locally.
+          pandoc-version: '3.14'
 
       - name: Install XeLaTeX
-        run: sudo apt-get install -y texlive-xetex
+        run: sudo apt-get update && sudo apt-get install -y texlive-xetex
 
       - name: Download lua-filter
-        run: wget https://raw.githubusercontent.com/pandoc-ext/multibib/main/_extensions/multibib/multibib.lua
+        run: wget https://raw.githubusercontent.com/pandoc-ext/multibib/08af1e34a127ffb223f89c273703bc82830c6e57/_extensions/multibib/multibib.lua
 
       - name: Download and install mainfont
         run: |
@@ -48,7 +48,7 @@ jobs:
           ls cornelius-cv.pdf
 
       - name: Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         if: startsWith(github.ref, 'refs/tags/')
         with:
           files: |
